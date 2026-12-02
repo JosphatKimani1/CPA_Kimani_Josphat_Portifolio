@@ -13,6 +13,9 @@ return new class extends Migration
     {
         Schema::create('skills', function (Blueprint $table) {
             $table->id();
+            $table->string('icon');
+            $table->string('exp_level');
+            $table->string('technology_name');
             $table->timestamps();
         });
     }

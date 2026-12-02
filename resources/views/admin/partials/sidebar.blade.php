@@ -82,6 +82,42 @@
             </a>
           </li>
 
+        <li class="nav-item">
+            <a class="nav-link" data-bs-toggle="collapse" href="#myskill" role="button" aria-expanded="false" aria-controls="uiComponents">
+              <i class="link-icon" data-feather="feather"></i>
+              <span class="link-title">My Skills</span>
+              <i class="link-arrow" data-feather="chevron-down"></i>
+            </a>
+            <div class="collapse" id="myskill">
+              <ul class="nav sub-menu">
+                <li class="nav-item">
+                  <a href="{{ route('add.skill')}}" class="nav-link">Add Skill</a>
+                </li>
+                <li class="nav-item">
+                  <a href="{{ route('all.skills')}}" class="nav-link">All Skills</a>
+                </li>
+              </ul>
+            </div>
+         </li>
+
+          <li class="nav-item">
+            <a class="nav-link" data-bs-toggle="collapse" href="#testimonials" role="button" aria-expanded="false" aria-controls="uiComponents">
+              <i class="link-icon" data-feather="feather"></i>
+              <span class="link-title">Testimonials</span>
+              <i class="link-arrow" data-feather="chevron-down"></i>
+            </a>
+            <div class="collapse" id="testimonials">
+              <ul class="nav sub-menu">
+                <li class="nav-item">
+                  <a href="{{ route('add.skill')}}" class="nav-link">Add Testimony</a>
+                </li>
+                <li class="nav-item">
+                  <a href="{{ route('all.skills')}}" class="nav-link">All Testimonies</a>
+                </li>
+              </ul>
+            </div>
+         </li>
+
 
         </ul>
       </div>

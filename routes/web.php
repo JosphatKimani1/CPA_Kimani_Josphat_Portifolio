@@ -5,6 +5,7 @@ use App\Http\Controllers\backend\HeroController;
 use App\Http\Controllers\backend\PortfolioController;
 use App\Http\Controllers\backend\ResumeController;
 use App\Http\Controllers\backend\ServicesController;
+use App\Http\Controllers\backend\SkillsController;
 use App\Http\Controllers\frontend\FrontendController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -76,10 +77,19 @@ Route::middleware('auth')->group(function(){
 
         Route::get('my-education', 'MyEducation')->name('my.education');
         
-       
-       
-        
+    });
 
+          // My Skills All Routes
+
+    Route::controller(SkillsController::class)->group(function(){
+        Route::get('add-skill', 'AddSkill')->name('add.skill');
+        Route::post('store-skill', 'StoreSkill')->name('store.skill');
+        Route::get('all-skills', 'AllSkills')->name('all.skills');
+        Route::get('edit-skill/{id}', 'EditSkill')->name('edit.skill');
+        Route::post('update.skill', 'UpdateSkill')->name('update.skill');
+        Route::get('delete-skill/{id}', 'DeleteSkill')->name('delete.skill');
+       
+    
     });
  
 });
