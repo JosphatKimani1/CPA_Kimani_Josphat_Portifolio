@@ -1,11 +1,13 @@
 <?php
 
 use App\Http\Controllers\backend\AdminController;
+use App\Http\Controllers\backend\BlogPostController;
 use App\Http\Controllers\backend\HeroController;
 use App\Http\Controllers\backend\PortfolioController;
 use App\Http\Controllers\backend\ResumeController;
 use App\Http\Controllers\backend\ServicesController;
 use App\Http\Controllers\backend\SkillsController;
+use App\Http\Controllers\backend\TestimonialController;
 use App\Http\Controllers\frontend\FrontendController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -90,6 +92,32 @@ Route::middleware('auth')->group(function(){
         Route::get('delete-skill/{id}', 'DeleteSkill')->name('delete.skill');
        
     
+    });
+
+    
+          // My Skills All Routes
+
+    Route::controller(TestimonialController::class)->group(function(){
+        Route::get('add-testimony', 'AddTestimony')->name('add.testimony');
+        Route::post('store-testimony', 'StoreTestimony')->name('store.testimony');
+        Route::get('all-testimonies', 'AllTestimonies')->name('all.testimonies');
+        Route::get('edit-testimony/{id}', 'EditTestimony')->name('edit.testimony');
+        Route::post('update-testimony', 'UpdateTestimony')->name('update.testimony');
+        Route::get('delete-testimony/{id}', 'DeleteTestimony')->name('delete.testimony');
+       
+    });
+
+           // BlogPost Section All Routes
+
+    Route::controller(BlogPostController::class)->group(function(){
+        Route::get('add-post', 'AddPost')->name('add.post');
+        Route::post('store-post', 'StorePost')->name('store.post');
+        Route::get('all-posts', 'AllPosts')->name('all.posts');
+        Route::get('edit-post/{id}', 'EditPost')->name('edit.post');
+        Route::post('update-post', 'UpdatePost')->name('update.post');
+        Route::get('delete-post/{id}', 'DeletePost')->name('delete.post');
+       
+       
     });
  
 });
