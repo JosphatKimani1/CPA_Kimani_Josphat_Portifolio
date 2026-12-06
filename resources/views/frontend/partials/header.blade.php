@@ -45,7 +45,7 @@
          <div class="row">
             <div class="col-12 d-flex flex-wrap align-items-center">
                <div class="logo-box">
-                  <a href="index.html">
+                  <a href="{{ url('/')}}">
                      <img src="{{ asset('frontend/assets/img/logo/logo.png') }}" alt="" />
                   </a>
                </div>

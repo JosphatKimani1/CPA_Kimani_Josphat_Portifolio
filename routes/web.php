@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\backend\AdminController;
 use App\Http\Controllers\backend\BlogPostController;
+use App\Http\Controllers\backend\CommentController;
 use App\Http\Controllers\backend\HeroController;
 use App\Http\Controllers\backend\PortfolioController;
 use App\Http\Controllers\backend\ResumeController;
@@ -16,9 +17,12 @@ use Illuminate\Support\Facades\Route;
 //     return view('welcome');
 // });
 
+// Frontend all routes
 Route::get('/', [FrontendController::class, 'homepage'])->name('homepage');
+Route::get('/post/details/{slug}',[FrontendController::class, 'BlogDeatils']);
+Route::post('store-comment',[FrontendController::class, 'StoreComment'])->name('store.comment');
 
-
+// Backend all routes
 Route::middleware('auth')->group(function(){
     Route::get('/dashboard', function () {
     return view('admin.pages.index');
@@ -48,7 +52,6 @@ Route::middleware('auth')->group(function(){
         Route::post('update-service', 'UpdateService')->name('update.service');
         Route::get('delete-service/{id}', 'DeleteService')->name('delete.service');
         
-
     });
 
       // Portfolio/Recent Works All Routes
@@ -59,10 +62,7 @@ Route::middleware('auth')->group(function(){
         Route::post('store-work', 'StoreWork')->name('store.work');
         Route::get('edit.work/{id}', 'EditWork')->name('edit.work');
         Route::post('update-work', 'UpdateWork')->name('update.work');
-        Route::get('delete.work/{id}', 'DeleteWork')->name('delete.work');
-       
-        
-
+        Route::get('delete.work/{id}', 'DeleteWork')->name('delete.work');       
     });
 
 
@@ -89,9 +89,7 @@ Route::middleware('auth')->group(function(){
         Route::get('all-skills', 'AllSkills')->name('all.skills');
         Route::get('edit-skill/{id}', 'EditSkill')->name('edit.skill');
         Route::post('update.skill', 'UpdateSkill')->name('update.skill');
-        Route::get('delete-skill/{id}', 'DeleteSkill')->name('delete.skill');
-       
-    
+        Route::get('delete-skill/{id}', 'DeleteSkill')->name('delete.skill');           
     });
 
     
@@ -103,8 +101,7 @@ Route::middleware('auth')->group(function(){
         Route::get('all-testimonies', 'AllTestimonies')->name('all.testimonies');
         Route::get('edit-testimony/{id}', 'EditTestimony')->name('edit.testimony');
         Route::post('update-testimony', 'UpdateTestimony')->name('update.testimony');
-        Route::get('delete-testimony/{id}', 'DeleteTestimony')->name('delete.testimony');
-       
+        Route::get('delete-testimony/{id}', 'DeleteTestimony')->name('delete.testimony');       
     });
 
            // BlogPost Section All Routes
@@ -116,32 +113,18 @@ Route::middleware('auth')->group(function(){
         Route::get('edit-post/{id}', 'EditPost')->name('edit.post');
         Route::post('update-post', 'UpdatePost')->name('update.post');
         Route::get('delete-post/{id}', 'DeletePost')->name('delete.post');
-       
-       
+
+    });
+
+    // Comments section all routes
+    Route::controller(CommentController::class)->group(function(){
+        Route::get('user-comments', 'UserComments')->name('user.comments');
+        Route::post('comment-status-update', 'CommentStatusUpdate')->name('comment.status.update');
+        
+
     });
  
-});
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+}); //End Admin's Group Middleware 
 
 
 

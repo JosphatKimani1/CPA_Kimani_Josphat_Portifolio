@@ -13,25 +13,25 @@
                            <div class="row gx-3">
                               <div class="col-sm-6">
                                  <div class="form_group">
-                                    <input type="text" name="conName" id="conName" placeholder="First name"
+                                    <input type="text" name="fname" id="conName" placeholder="First name"
                                        autocomplete="off" />
                                  </div>
                               </div>
                               <div class="col-sm-6">
                                  <div class="form_group">
-                                    <input type="text" name="conLName" id="conLName" placeholder="Last name"
+                                    <input type="text" name="lname" id="conLName" placeholder="Last name"
                                        autocomplete="off" />
                                  </div>
                               </div>
                               <div class="col-sm-6">
                                  <div class="form_group">
-                                    <input type="email" name="conEmail" id="conEmail" placeholder="Email address"
+                                    <input type="email" name="email" id="conEmail" placeholder="Email address"
                                        autocomplete="off" />
                                  </div>
                               </div>
                               <div class="col-sm-6">
                                  <div class="form_group">
-                                    <input type="tel" name="conPhone" id="conPhone" placeholder="Phone number"
+                                    <input type="tel" name="phone" id="conPhone" placeholder="Phone number"
                                        autocomplete="off" />
                                  </div>
                               </div>
@@ -48,7 +48,7 @@
                               </div>
                               <div class="col-12">
                                  <div class="form_group">
-                                    <textarea name="conMessage" id="conMessage" placeholder="Message"></textarea>
+                                    <textarea name="description" id="conMessage" placeholder="Description"></textarea>
                                  </div>
                               </div>
                               <div class="col-12">
