@@ -7,6 +7,7 @@ use App\Http\Controllers\backend\HeroController;
 use App\Http\Controllers\backend\PortfolioController;
 use App\Http\Controllers\backend\ResumeController;
 use App\Http\Controllers\backend\ServicesController;
+use App\Http\Controllers\backend\SiteSettingsController;
 use App\Http\Controllers\backend\SkillsController;
 use App\Http\Controllers\backend\TestimonialController;
 use App\Http\Controllers\frontend\FrontendController;
@@ -126,6 +127,13 @@ Route::middleware('auth')->group(function(){
         Route::get('contact-message', 'ContactMessage')->name('contact.message');
         Route::get('delete-contact/{id}', 'DeleteContact')->name('delete.contact');
         
+
+    });
+
+       // Site Settinggs section all routes
+    Route::controller(SiteSettingsController::class)->group(function(){
+        Route::get('site-settings', 'SiteSettings')->name('site.settings');        
+        Route::post('update-site-settings', 'UpdateSiteSettings')->name('update.site.settings');        
 
     });
  

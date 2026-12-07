@@ -26,7 +26,7 @@
                             <tr>
                                 <td>{{ $key+1 }}</td>
                                 <td><img src="{{ $work->photo ? asset($work->photo) : asset('uploads/no_image.jpg')}}" alt=""></td>
-                                <td>{{ Str::title($work['service']['service_title']) }}</td>
+                                <td>{{ Str::title($work->service?->service_title ?? 'No Service Assigned') }}</td>
                                 <td>{{ Str::title($work->title) }}</td>
                                 <td>{!! Str::wordWrap($work->sub_title, 20, '<br>') !!}</td>
                                 <td>

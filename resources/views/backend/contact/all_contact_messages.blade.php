@@ -29,7 +29,8 @@
                                 <td>{{ Str::title($contact->first_name)}} {{ Str::title($contact->last_name)}}</td>
                                 <td>{{ $contact->email }}</td>                
                                 <td>{{ $contact->phone }}</td>
-                                <td>{{ Str::title($contact->service->service_title )}}</td>
+                                <td>{{ Str::title($contact->service?->service_title ?? 'No Service Selected') }}</td>
+                                {{-- <td>{{ Str::title($contact->service->service_title )}}</td> --}}
                                 <td>{!! Str::wordWrap($contact->description, 20, '<br />') !!}</td>
                                 <td>                                   
                                     <a href="{{ route('delete.contact', [$contact->id])}}" id="delete" class="btn btn-inverse-danger">Delete</a>

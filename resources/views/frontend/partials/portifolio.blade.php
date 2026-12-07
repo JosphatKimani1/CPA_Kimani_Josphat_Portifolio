@@ -32,7 +32,7 @@
                      <div class="portfolio-sizer"></div>
                      <div class="gutter-sizer"></div>
                         @foreach ($works as $work)
-                        <div class="portfolio-item {{ Str::replace(' ', '-',$work['service']['service_title'] )}}">
+                        <div class="portfolio-item {{ Str::slug($work->service?->service_title ?? 'uncategorized') }}">
                            <div class="image-box">
                               <img src="{{ asset($work->photo) }}" alt="" />
                            </div>

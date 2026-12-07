@@ -25,7 +25,8 @@
                         @foreach ( $comments as $key => $comment )
                             <tr>
                                 <td>{{ $key+1 }}</td>
-                                <td>{!! Str::wordWrap($comment['post']['post_title'], 20, '<br />')!!}</td>                
+                                {{-- <td>{!! Str::wordWrap($comment['post']['post_title'], 20, '<br />')!!}</td>   --}}
+                                <td>{!! Str::wordWrap($comment->post?->post_title ?? 'Post Not Available', 20, '<br />') !!}</td>              
                                 <td>{{ $comment->user_name}}</td>                
                                 <td>{{ $comment->user_email}}</td>                
                                 <td>{!! Str::wordWrap($comment->comment,30,'<br />')!!}</td>                

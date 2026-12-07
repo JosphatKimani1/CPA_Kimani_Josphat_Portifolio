@@ -1,16 +1,20 @@
+   @php
+      $siteSettings = App\Models\SiteSettings::findOrFail(1);
+   @endphp
+
   <header class="tj-header-area header-absolute">
       <div class="container">
          <div class="row">
             <div class="col-12 d-flex flex-wrap align-items-center">
                <div class="logo-box">
                   <a href="index.html">
-                     <img src="{{ asset('frontend/assets/img/logo/logo.png') }}" alt="" />
+                     <img src="{{ asset($siteSettings->logo) }}" alt="" />
                   </a>
                </div>
 
                <div class="header-info-list d-none d-md-inline-block">
                   <ul class="ul-reset">
-                     <li><a href="mailto:kimanijosphat@gmail.com">KimaniJosphat@gmail.com</a></li>
+                     <li><a href={{ $siteSettings->email }}>{{ $siteSettings->email }}</a></li>
                   </ul>
                </div>
                <div class="header-menu">
@@ -46,13 +50,13 @@
             <div class="col-12 d-flex flex-wrap align-items-center">
                <div class="logo-box">
                   <a href="{{ url('/')}}">
-                     <img src="{{ asset('frontend/assets/img/logo/logo.png') }}" alt="" />
+                     <img src="{{ asset($siteSettings->logo) }}" alt="" />
                   </a>
                </div>
 
                <div class="header-info-list d-none d-md-inline-block">
                   <ul class="ul-reset">
-                     <li><a href="mailto:kimanijosphat@gmail.com">kimanijosphat@gmail.com</a></li>
+                     <li><a href="{{ $siteSettings->email }}">{{ $siteSettings->email }}</a></li>
                   </ul>
                </div>
 

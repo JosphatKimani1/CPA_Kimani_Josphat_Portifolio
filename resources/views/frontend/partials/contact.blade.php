@@ -65,6 +65,10 @@
                   </div>
                </div>
 
+               @php
+                  $siteSettings = App\Models\SiteSettings::findOrFail(1);
+               @endphp
+
                <div class="col-lg-5 offset-lg-1 col-md-5 d-flex flex-wrap align-items-center order-1 order-md-2">
                   <div class="contact-info-list">
                      <ul class="ul-reset">
@@ -75,7 +79,7 @@
                            </div>
                            <div class="text-box">
                               <p>Phone</p>
-                              <a href="tel:0720694048">+ 254 720 694 048</a>
+                              <a href="tel:{{ $siteSettings->phone }}">{{ $siteSettings->phone }}</a>
                            </div>
                         </li>
                         <li class="d-flex flex-wrap align-items-center position-relative wow fadeInRight"
@@ -85,7 +89,7 @@
                            </div>
                            <div class="text-box">
                               <p>Email</p>
-                              <a href="mailto:kimanijosphat@gmail.com">kimanijosphat@gmail.com</a>
+                              <a href="mailto:{{ $siteSettings->email }}">{{ $siteSettings->email }}</a>
                            </div>
                         </li>
                         <li class="d-flex flex-wrap align-items-center position-relative wow fadeInRight"
@@ -95,7 +99,7 @@
                            </div>
                            <div class="text-box">
                               <p>Address</p>
-                              <a href="#">Mayfair Suites,Rm 01 <br />Westlands.</a>
+                              <a href="#">{!! Str::wordWrap($siteSettings->address, 23 , '<br />') !!}</a>
                            </div>
                         </li>
                      </ul>
