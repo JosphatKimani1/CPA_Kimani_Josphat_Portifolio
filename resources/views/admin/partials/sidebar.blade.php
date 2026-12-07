@@ -143,6 +143,13 @@
             </a>
           </li>
 
+           <li class="nav-item">
+            <a href="{{ route('contact.message') }}" class="nav-link">
+              <i class="link-icon" data-feather="box"></i>
+              <span class="link-title">Contacts</span>
+            </a>
+          </li>
+
 
         </ul>
       </div>

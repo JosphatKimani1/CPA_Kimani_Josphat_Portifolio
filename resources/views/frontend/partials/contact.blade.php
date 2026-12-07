@@ -9,17 +9,18 @@
                      </div>
 
                      <div class="tj-contact-form">
-                        <form id="contact-form">
+                        <form method="POST" action="{{ route('store.contact.message')}}">
+                           @csrf
                            <div class="row gx-3">
                               <div class="col-sm-6">
                                  <div class="form_group">
-                                    <input type="text" name="fname" id="conName" placeholder="First name"
+                                    <input type="text" name="first_name" id="conName" placeholder="First name"
                                        autocomplete="off" />
                                  </div>
                               </div>
                               <div class="col-sm-6">
                                  <div class="form_group">
-                                    <input type="text" name="lname" id="conLName" placeholder="Last name"
+                                    <input type="text" name="last_name" id="conLName" placeholder="Last name"
                                        autocomplete="off" />
                                  </div>
                               </div>
@@ -35,14 +36,16 @@
                                        autocomplete="off" />
                                  </div>
                               </div>
+                              @php
+                                 $services = App\Models\Services::all();
+                              @endphp
                               <div class="col-12">
                                  <div class="form_group">
-                                    <select name="conService" id="conService" class="tj-nice-select">
+                                    <select name="service_id" id="conService" class="tj-nice-select">
                                        <option value="" selected disabled>Choose Service</option>
-                                       <option value="braning">Branding Design</option>
-                                       <option value="web">Web Design</option>
-                                       <option value="uxui">UI/UX Design</option>
-                                       <option value="app">App Design</option>
+                                          @foreach ($services as $service)
+                                             <option value="{{ $service->id }}">{{ Str::title($service->service_title) }}</option>                                            
+                                          @endforeach
                                     </select>
                                  </div>
                               </div>

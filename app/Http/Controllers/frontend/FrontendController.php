@@ -4,8 +4,9 @@ namespace App\Http\Controllers\frontend;
 
 use App\Http\Controllers\Controller;
 use App\Models\BlogPost;
-use Illuminate\Http\Request;
 use App\Models\Comment;
+use App\Models\Contact;
+use Illuminate\Http\Request;
 
 class FrontendController extends Controller
 {
@@ -36,4 +37,23 @@ class FrontendController extends Controller
         return redirect()->back()->with($notification);
 
     } //End Comment
+
+    public function StoreContactMessage(Request $request){
+        $message = new Contact();
+        $message->first_name = $request->first_name;
+        $message->last_name = $request->last_name;
+        $message->email = $request->email;
+        $message->phone = $request->phone;
+        $message->service_id = $request->service_id;
+        $message->description = $request->description;
+        $message->save();
+
+        $notification = [
+            'message' => 'Message has been receeived! I will get back to you.',
+            'alert-type' => 'success'
+        ];
+
+        return redirect()->back()->with($notification);
+
+    } // End method
 }

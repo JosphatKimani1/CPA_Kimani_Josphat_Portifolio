@@ -21,6 +21,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [FrontendController::class, 'homepage'])->name('homepage');
 Route::get('/post/details/{slug}',[FrontendController::class, 'BlogDeatils']);
 Route::post('store-comment',[FrontendController::class, 'StoreComment'])->name('store.comment');
+Route::post('store-contact-message',[FrontendController::class, 'StoreContactMessage'])->name('store.contact.message');
 
 // Backend all routes
 Route::middleware('auth')->group(function(){
@@ -120,6 +121,10 @@ Route::middleware('auth')->group(function(){
     Route::controller(CommentController::class)->group(function(){
         Route::get('user-comments', 'UserComments')->name('user.comments');
         Route::post('comment-status-update', 'CommentStatusUpdate')->name('comment.status.update');
+
+    // Contact Message all Routes
+        Route::get('contact-message', 'ContactMessage')->name('contact.message');
+        Route::get('delete-contact/{id}', 'DeleteContact')->name('delete.contact');
         
 
     });

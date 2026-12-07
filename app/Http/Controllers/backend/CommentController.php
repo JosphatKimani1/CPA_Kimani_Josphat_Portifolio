@@ -4,6 +4,7 @@ namespace App\Http\Controllers\backend;
 
 use App\Http\Controllers\Controller;
 use App\Models\Comment;
+use App\Models\Contact;
 use Illuminate\Http\Request;
 
 class CommentController extends Controller
@@ -25,8 +26,23 @@ class CommentController extends Controller
 
         return response()->json([
             'status' => 200,
-            'message' => 'Comment Updated Successfully!']);
-       
-
+            'message' => 'Comment Updated Successfully!']);            
     }// End Method
+
+    public function ContactMessage(){
+        $contactmessages = Contact::Latest()->get();
+        return view('backend.contact.all_contact_messages', compact('contactmessages'));
+
+    } //End Method
+
+    public function DeleteContact($id){
+        Contact::findOrFail($id)->delete();
+
+          $notification = [
+            'message' => 'Contact Message Deleted Succussfully!',
+            'alert-type' => 'info'
+        ];
+
+        return redirect()->back()->with($notification);
+    } // End Method
 }
