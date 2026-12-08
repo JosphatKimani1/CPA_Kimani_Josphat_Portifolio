@@ -1,4 +1,4 @@
-name: Deploy Laravel to cPanel
+name: Deploy Laravel
 
 on:
   push:
@@ -6,7 +6,7 @@ on:
       - main
 
 jobs:
-  deploy:
+  build-and-deploy:
     runs-on: ubuntu-latest
 
     steps:
@@ -17,46 +17,61 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.2'
-          tools: composer:v2
+          extensions: mbstring, xml, bcmath, curl, pdo_mysql, zip, intl
+          coverage: none
 
-      - name: Install PHP dependencies
-        run: composer install --no-interaction --prefer-dist --optimize-autoloader --no-dev
-
-      - name: Setup Node.js and build assets
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20'
-          cache: npm
+          cache: 'npm'
 
-      - name: Build frontend assets
+      - name: Install Composer dependencies
+        run: composer install --no-interaction --prefer-dist --optimize-autoloader
+
+      - name: Install NPM dependencies and build assets
         run: |
-          if [ -f package.json ]; then
-            npm ci
-            npm run build
-          fi
+          npm ci
+          npm run build
+
+      - name: Prepare environment file for tests
+        run: |
+          cp .env.example .env
+          php artisan key:generate --ansi
 
       - name: Run tests
-        env:
-          APP_ENV: testing
-          APP_KEY: base64:2fl+Ktvkfl+Fuz4Qh/A7s+1234567890abcdefghijk=
-          DB_CONNECTION: sqlite
-          DB_DATABASE: ":memory:"
         run: php artisan test
 
-      - name: Deploy to cPanel server
-        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+      - name: Deploy to server via SSH and rsync
+        uses: appleboy/ssh-action@v1.1.0
         with:
-          server: ${{ secrets.FTP_SERVER }}
+          host: ${{ secrets.SERVER_HOST }}
           username: ${{ secrets.FTP_NAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          server-dir: /cpakimani/
-          exclude: |
-            **/.git*
-            **/.git/**
-            **/.github/**
-            **/node_modules/**
-            **/tests/**
-            **/.env
-            **/.env.*
-            **/public/hot
-            **/public/storage
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: ${{ secrets.PORT }}
+          script: |
+            set -e
+            cd ${{ secrets.DEPLOY_PATH }}
+
+            # Pull latest code
+            git fetch origin main
+            git reset --hard origin/main
+
+            # Install production PHP dependencies
+            composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
+
+            # Clear and rebuild Laravel caches
+            php artisan config:clear
+            php artisan cache:clear
+            php artisan route:clear
+            php artisan view:clear
+
+            php artisan config:cache
+            php artisan route:cache
+            php artisan view:cache
+
+            # Run database migrations
+            php artisan migrate --force
+
+            # Restart queue workers (if using queues)
+            php artisan queue:restart || true
