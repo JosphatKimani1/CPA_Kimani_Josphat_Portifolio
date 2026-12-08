@@ -32,7 +32,7 @@
 
 <body>
    <!-- Preloader Area Start -->
-   {{-- <div class="preloader">
+   <div class="preloader">
       <svg viewBox="0 0 1000 1000" preserveAspectRatio="none">
          <path id="preloaderSvg" d="M0,1005S175,995,500,995s500,5,500,5V0H0Z"></path>
       </svg>
@@ -48,7 +48,7 @@
             <span>g</span>
          </div>
       </div>
-   </div> --}}
+   </div>
    <!-- Preloader Area End -->
 
    <!-- start: Back To Top -->
@@ -74,7 +74,7 @@
                   <div class="breadcrumb_content d-flex flex-column align-items-center">
                      <h2 class="title wow fadeInUp" data-wow-delay=".3s" style="text-align:center">{{ $post->post_title }}</h2>
                      <div class="breadcrumb_navigation wow fadeInUp" data-wow-delay=".5s">
-                        <span><a href="">Home</a></span>
+                        <span><a href="{{ url('/')}}">Home</a></span>
                         <i class="far fa-long-arrow-right"></i>
                         <span class="current-item">Blog Details</span>
                      </div>
