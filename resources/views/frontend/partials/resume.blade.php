@@ -43,7 +43,7 @@
                      </div>
                         @endforeach
                      @else
-                       <p>No Experience Found!! 😒😒</p>
+                       <p>No Education Found!! 😒😒</p>
                   @endunless
 
                   </div>

@@ -64,7 +64,7 @@
                   </div>
                   <div class="col-6 col-lg-3">
                      <div class="funfact-item d-flex flex-column flex-sm-row flex-wrap align-items-center">
-                        <div class="number"><span class="odometer" data-count="{{ $hero->HC }}">0</span>K</div>
+                        <div class="number"><span class="odometer" data-count="{{ $hero->HC }}">0</span></div>
                         <div class="text">Happy <br />Clients</div>
                      </div>
                   </div>

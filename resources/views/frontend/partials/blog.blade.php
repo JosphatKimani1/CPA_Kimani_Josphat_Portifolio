@@ -5,8 +5,8 @@
                   <div class="section-header text-center">
                      <h2 class="section-title wow fadeInUp" data-wow-delay=".3s">Recent Blogs</h2>
                      <p class="wow fadeInUp" data-wow-delay=".4s">
-                        We put your ideas and thus your wishes in the form of a unique web project that inspires you and
-                        you customers.
+                        Insights & Articles:
+                        Practical breakdowns on financial modeling, inventory control, data analytics, and accounting standards—sharing real-world frameworks, lessons learned, and technical guides.
                      </p>
                   </div>
                </div>
@@ -24,7 +24,7 @@
                       <div class="col-lg-4 col-md-6">
                   <div class="blog-item wow fadeInUp" data-wow-delay=".5s">
                      <div class="blog-thumb">
-                        <a href="{{ url('post/details/'.$post->post_slug) }}">                           
+                        <a href="post/details/{{ $post->post_slug }}">                           
                            <img src="{{ asset($post->post_photo) }}" alt="" />
                         </a>
                         <a href="#" class="category">Tutorial</a>
@@ -37,7 +37,7 @@
                               <li><i class="fa-light fa-comments"></i> <a href="#">Comment ({{ count($comments)}})</a></li>
                            </ul>
                         </div>
-                        <h3 class="blog-title"><a href="{{ url('post/details/'.$post->post_slug) }}">{{ Str::limit($post->post_title, 40)}}</a></h3>
+                        <h3 class="blog-title"><a href="post/details/{{ $post->post_slug }}">{{ Str::limit($post->post_title, 40)}}</a></h3>
                      </div>
                   </div>
                </div>

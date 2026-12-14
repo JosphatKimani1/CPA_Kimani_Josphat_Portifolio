@@ -33,7 +33,7 @@
                                     <div class="row mb-3">
 										<label for="exampleInputEmail2" class="col-sm-3 col-form-label">Photo</label>
 										<div class="col-sm-9">
-											 <input class="form-control" name="photo" type="file" id="Image" required>
+											 <input class="form-control" name="photo" type="file" id="Image">
 										</div>
 									</div>
 
